@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Superstore Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <h1>Superstore Sales Dashboard</h1>
+
+    <form action="/records">
+        <button type="submit">
+            Show Records
+        </button>
+    </form>
+
+    {% if show_records %}
+
+    <h2>Order Records</h2>
+
+    <table>
+        <tr>
+            <th>Order ID</th>
+            <th>Order Date</th>
+            <th>Category</th>
+            <th>Sales</th>
+            <th>Profit</th>
+            <th>Row ID</th>
+        </tr>
+
+        {% for row in records %}
+        <tr>
+            <td>{{ row['Order ID'] }}</td>
+            <td>{{ row['order_date'] }}</td>
+            <td>{{ row['category'] }}</td>
+            <td>{{ row['sales'] }}</td>
+            <td>{{ row['profit'] }}</td>
+            <td>{{ row['row_id'] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h2>Total Sales by Category</h2>
+
+    <canvas id="salesChart"></canvas>
+
+    <script>
+        const ctx = document.getElementById('salesChart');
+
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: {{ labels | tojson }},
+                datasets: [{
+                    label: 'Total Sales',
+                    data: {{ values | tojson }},
+                    backgroundColor: [
+                        'steelblue',
+                        'orange',
+                        'green'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Total Sales by Category'
+                    }
+                }
+            }
+        });
+    </script>
+
+    {% endif %}
+
+</body>
+</html>
