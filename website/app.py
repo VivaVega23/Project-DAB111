@@ -50,5 +50,50 @@ def records():
     )
 
 
+@app.route("/summary")
+def summary():
+
+    conn = get_connection()
+
+    total_records = conn.execute(
+        "SELECT COUNT(*) FROM superstore_orders"
+    ).fetchone()[0]
+
+    total_sales = conn.execute(
+        "SELECT ROUND(SUM(sales),2) FROM superstore_orders"
+    ).fetchone()[0]
+
+    total_profit = conn.execute(
+        "SELECT ROUND(SUM(profit),2) FROM superstore_orders"
+    ).fetchone()[0]
+
+    average_sales = conn.execute(
+        "SELECT ROUND(AVG(sales),2) FROM superstore_orders"
+    ).fetchone()[0]
+
+    average_profit = conn.execute(
+        "SELECT ROUND(AVG(profit),2) FROM superstore_orders"
+    ).fetchone()[0]
+
+    category_counts = conn.execute("""
+        SELECT category,
+               COUNT(*)
+        FROM superstore_orders
+        GROUP BY category
+    """).fetchall()
+
+    conn.close()
+
+    return render_template(
+        "summary.html",
+        total_records=total_records,
+        total_sales=total_sales,
+        total_profit=total_profit,
+        average_sales=average_sales,
+        average_profit=average_profit,
+        category_counts=category_counts
+    )
+
+
 if __name__ == "__main__":
     app.run(debug=True)

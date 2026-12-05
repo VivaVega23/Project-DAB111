@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Summary Statistics</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>Summary Statistics</h1>
+
+    <table>
+        <tr>
+            <th>Statistic</th>
+            <th>Value</th>
+        </tr>
+
+        <tr>
+            <td>Total Records</td>
+            <td>{{ total_records }}</td>
+        </tr>
+
+        <tr>
+            <td>Total Sales</td>
+            <td>{{ total_sales }}</td>
+        </tr>
+
+        <tr>
+            <td>Total Profit</td>
+            <td>{{ total_profit }}</td>
+        </tr>
+
+        <tr>
+            <td>Average Sales</td>
+            <td>{{ average_sales }}</td>
+        </tr>
+
+        <tr>
+            <td>Average Profit</td>
+            <td>{{ average_profit }}</td>
+        </tr>
+    </table>
+
+    <h2>Category Wise Counts</h2>
+
+    <table>
+        <tr>
+            <th>Category</th>
+            <th>Count</th>
+        </tr>
+
+        {% for row in category_counts %}
+
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td>{{ row[1] }}</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <br>
+
+    <a href="/">Back to Dashboard</a>
+
+</body>
+
+</html>
